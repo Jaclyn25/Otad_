@@ -1,0 +1,6 @@
+@otada_HostAddress = http://localhost:5171
+
+GET {{otada_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

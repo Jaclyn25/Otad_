@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة أوتاد القوة للمقاولات العامة</title>
+    <link rel="icon" href="images/لوجو.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Page Progress Indicator -->
+    <div class="page-progress">
+        <div class="page-progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Section Indicator Dots (Mobile) -->
+    <div class="section-indicator" id="sectionIndicator">
+        <div class="section-dot" data-section="الرئيسية" data-target="hero"></div>
+        <div class="section-dot" data-section="من نحن" data-target="about"></div>
+        <div class="section-dot" data-section="خدماتنا" data-target="services"></div>
+        <div class="section-dot" data-section="المقالات" data-target="articles"></div>
+        <div class="section-dot" data-section="إحصائيات" data-target="stats"></div>
+        <div class="section-dot" data-section="أعمالنا" data-target="projects"></div>
+        <div class="section-dot" data-section="آراء العملاء" data-target="reviews"></div>
+        <div class="section-dot" data-section="تواصل معنا" data-target="contact"></div>
+    </div>
+
+    <!-- Page End Indicator (Mobile) -->
+    <div class="page-end-indicator" id="pageEndIndicator">
+        <i class="fas fa-check-circle"></i>
+        <span>وصلت لنهاية الصفحة</span>
+    </div>
+
+
+    <header class="header">
+        <div class="container header-flex">
+            <a href="#" class="logo">
+                <div class="logo-container">
+                    <img src="images/لوجو.png" alt="شركة أوتاد القوة للمقاولات العامة" />
+                    <span class="logo-text">أوتاد القوة للمقاولات</span>
+                </div>
+            </a>
+
+
+            <nav class="navbar">
+                <a href="#hero">الرئيسية</a>
+                <a href="#about">من نحن</a>
+                <a href="#services">خدماتنا</a>
+                <a href="#articles">المقالات</a>
+                <a href="#stats">إحصائيات</a>
+                <a href="#steps">خطواتنا</a>
+                <a href="#projects">أعمالنا</a>
+                <a href="#reviews">آراء العملاء</a>
+                <a href="#partners" style="display: none !important;">شركاء النجاح</a>
+                <a href="#contact">تواصل معنا</a>
+            </nav>
+
+            <div class="icons">
+                <div id="menu-btn" class="fas fa-bars"></div>
+            </div>
+        </div>
+    </header>
+    <section class="hero" id="hero">
+        <!-- الصورة الأولى -->
+        <div class="hero-image hero-image-1"></div>
+
+        <!-- الصورة الثانية -->
+        <div class="hero-image hero-image-2"></div>
+
+        <!-- Overlay -->
+        <div class="hero-overlay"></div>
+
+
+        <!-- المحتوى -->
+        <div class="content reveal">
+            <h3>حلول مقاولات وتنفيذ أعمال في الجبيل</h3>
+            <p class="hero-tagline">تنفيذ احترافي • التزام بالمواعيد • جودة في التفاصيل</p>
+            <p>
+                نقدّم في أوتاد القوة خدمات المقاولات العامة وتنفيذ الأعمال الفنية باحترافية عالية، مع فهم لطبيعة
+                المشاريع في مدينة الجبيل، سواء السكنية أو التجارية أو الخدمية.
+            </p>
+            <div class="buttons">
+                <a href="https://wa.me/966550212900?text=السلام%20عليكم%20،%20أرغب%20في%20طلب%20استشارة" target="_blank"
+                    class="btn whatsapp-cta-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    اطلب عرض سعر الآن
+                </a>
+                <a href="#contact" class="btn btn-secondary">تواصل معنا</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- قسم من نحن -->
+    <section class="about" id="about">
+        <h1 class="heading"> من <span>نحن</span> </h1>
+        <div class="row">
+            <div class="image reveal">
+                <img src="images/team.png" alt="فريق العمل" height="400px">
+            </div>
+            <div class="content reveal">
+
+                <p>شركة أوتاد القوة للمقاولات العامة شركة سعودية مقرها الجبيل، متخصصة في تنفيذ أعمال المقاولات العامة
+                    والأعمال الفنية، ونعتمد في عملنا على فريق فني مؤهل وتنفيذ دقيق يضمن جودة العمل من البداية حتى
+                    التسليم.</p>
+                <p>نركّز على التنفيذ الصحيح، والالتزام بما يتم الاتفاق عليه، وتحقيق رضا العميل في كل مشروع.</p>
+                <a href="#contact" class="btn">تواصل معنا الآن</a>
+            </div>
+        </div>
+    </section>
+    <!-- قسم لماذا نحن -->
+    <section class="why-us" id="why-us">
+        <h1 class="heading"> لماذا <span>أوتاد القوة؟</span> </h1>
+
+        <div class="box-container">
+            <div class="box reveal">
+                <div class="icon-bg"><i class="fas fa-tools"></i></div>
+                <h3>تنفيذ دقيق</h3>
+                <p>تنفيذ دقيق بأيدي فنية مؤهلة</p>
+            </div>
+
+            <div class="box reveal">
+                <div class="icon-bg"><i class="fas fa-clock"></i></div>
+                <h3>التزام بالمواعيد</h3>
+                <p>التزام بالمواعيد المتفق عليها</p>
+            </div>
+
+            <div class="box reveal">
+                <div class="icon-bg"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h3>وضوح في العمل</h3>
+                <p>وضوح في العمل والتكلفة</p>
+            </div>
+
+            <div class="box reveal">
+                <div class="icon-bg"><i class="fas fa-award"></i></div>
+                <h3>جودة في المواد</h3>
+                <p>جودة في المواد والتنفيذ</p>
+            </div>
+
+            <div class="box reveal">
+                <div class="icon-bg"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>خبرة محلية</h3>
+                <p>خبرة عملية في بيئة الجبيل</p>
+            </div>
+
+            <div class="box reveal">
+                <div class="icon-bg"><img src="images/realsudi.png" alt="ريال" class="riyal-img"></div>
+                <h3>أسعار مناسبة</h3>
+                <p>أسعار تنافسية تناسب الجميع</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- قسم أحدث المقالات -->
+    <section class="articles" id="articles">
+        <h1 class="heading"> أحدث <span>المقالات</span> </h1>
+        <div class="articles-container">
+            <!-- Dynamic content loaded from API -->
+            <div class="loading-indicator" style="text-align: center; padding: 2rem; color: #666; grid-column: 1 / -1;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i>
+                <p>جاري تحميل المقالات...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="services" id="services">
+        <h1 class="heading"> <span>خدماتنا</span> </h1>
+        <p class="section-subtitle">نقدم مجموعة من خدمات المقاولات والتنفيذ الفني التي تلبي احتياجات عملائنا</p>
+        <div class="box-container">
+            <!-- Dynamic content loaded from API -->
+            <div class="loading-indicator" style="text-align: center; padding: 2rem; color: #666;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i>
+                <p>جاري تحميل الخدمات...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات (عداد الأرقام) -->
+    <section class="stats" id="stats">
+        <h1 class="heading stats-heading"> أرقامنا <span>تتحدث عنا</span> </h1>
+        <div class="box-container">
+            <div class="box reveal">
+                <i class="fas fa-project-diagram"></i>
+                <h3 class="counter" data-target="400">0</h3>
+                <p>مشاريع منفذة</p>
+            </div>
+            <div class="box reveal">
+                <i class="fas fa-smile-beam"></i>
+                <h3 class="counter" data-target="390">0</h3>
+                <p>عملاء راضون</p>
+            </div>
+            <div class="box reveal">
+                <i class="fas fa-wrench"></i>
+                <h3 class="counter" data-target="250">0</h3>
+                <p>أعمال صيانة منجزة</p>
+            </div>
+            <div class="box reveal">
+                <i class="fas fa-users-cog"></i>
+                <h3 class="counter-range" data-target-min="60" data-target-max="120">0</h3>
+                <p>فريق فني متخصص</p>
+            </div>
+        </div>
+    </section>
+    <!-- قسم الخطوات -->
+    <section class="steps" id="steps">
+        <h1 class="heading"> خطوات <span>تنفيذ العمل</span> </h1>
+
+        <div class="container">
+            <div class="timeline">
+                <!-- Dynamic content loaded from API -->
+                <div class="loading-indicator" style="text-align: center; padding: 2rem; color: #666;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i>
+                    <p>جاري تحميل الخطوات...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- قسم المشاريع -->
+    <section class="projects" id="projects">
+        <h1 class="heading"> أحدث <span>مشاريعنا</span> </h1>
+        <p class="section-subtitle">نحرص في أوتاد القوة على تنفيذ مشاريعنا بجودة عالية، ونعمل على توثيق الأعمال المنجزة
+            لإظهار مستوى التنفيذ والالتزام.</p>
+        <div class="box-container">
+            <!-- Skeleton loaders while content loads -->
+            <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آراء العملاء -->
+    <section class="reviews" id="reviews">
+        <h1 class="heading"> قالوا <span>عنا</span> </h1>
+        <div class="box-container">
+            <!-- Dynamic content loaded from API -->
+            <div class="loading-indicator" style="text-align: center; padding: 2rem; color: #666;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i>
+                <p>جاري تحميل آراء العملاء...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم شركاء النجاح -->
+    <section class="partners" id="partners" style="display: none !important;">
+        <h1 class="heading"> شركاء <span>النجاح</span> </h1>
+        <p class="partners-subtitle">موثوق به من قبل أكثر من 3000 عميل</p>
+        <div class="partners-grid">
+            <!-- Dynamic content loaded from API -->
+            <div class="loading-indicator" style="text-align: center; padding: 2rem; color: #666; grid-column: 1 / -1;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i>
+                <p>جاري تحميل الشركاء...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section class="contact" id="contact">
+        <h1 class="heading"> تواصل <span>معنا</span> </h1>
+        <p class="section-subtitle">إذا كنت تبحث عن جهة موثوقة لتنفيذ أعمال مقاولات أو صيانة في الجبيل، يسعدنا خدمتك.
+        </p>
+
+        <div class="row reveal">
+
+
+            <form action="">
+                <h3>احصل على عرض سعر</h3>
+                <div class="inputBox">
+                    <span class="fas fa-user"></span>
+                    <input type="text" placeholder="الاسم الكامل">
+                </div>
+                <div class="inputBox">
+                    <span class="fas fa-envelope"></span>
+                    <input type="email" placeholder="البريد الإلكتروني">
+                </div>
+                <div class="inputBox">
+                    <span class="fas fa-phone"></span>
+                    <input type="number" placeholder="رقم الجوال">
+                </div>
+                <div class="inputBox">
+                    <textarea placeholder="تفاصيل المشروع أو الاستفسار" cols="30" rows="10"></textarea>
+                </div>
+                <input type="submit" value="احصل على عرض سعر" class="btn">
+            </form>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="success-modal-overlay" id="successModal">
+        <div class="success-modal">
+            <div class="success-animation">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" />
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+                </svg>
+            </div>
+            <h3>تم إرسال طلبك بنجاح!</h3>
+            <p>شكراً لتواصلك معنا. فريقنا سيتواصل معك في أقرب وقت ممكن.</p>
+            <div class="success-details">
+                <i class="fas fa-phone-alt"></i>
+                <span>سنتصل بك خلال 24 ساعة</span>
+            </div>
+            <button class="btn success-btn" onclick="closeSuccessModal()">
+                <i class="fas fa-check"></i>
+                حسناً، شكراً لكم
+            </button>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="box-container">
+            <div class="box">
+                <h3>شركة أوتاد القوة <span>للمقاولات العامة</span></h3>
+                <p>تنفيذ ثابت • جودة موثوقة</p>
+                <div class="share">
+                    <a href="https://wa.me/966550212900?text=السلام%20عليكم%20،%20أرغب%20في%20طلب%20استشارة"
+                        target="_blank" class="fab fa-whatsapp"></a>
+                </div>
+
+            </div>
+            <div class="box">
+                <h3>روابط سريعة</h3>
+                <a href="#hero" class="links"> <i class="fas fa-arrow-left"></i> الرئيسية </a>
+                <a href="#about" class="links"> <i class="fas fa-arrow-left"></i> من نحن </a>
+                <a href="#services" class="links"> <i class="fas fa-arrow-left"></i> خدماتنا </a>
+                <a href="#projects" class="links"> <i class="fas fa-arrow-left"></i> أعمالنا </a>
+                <a href="#contact" class="links"> <i class="fas fa-arrow-left"></i> تواصل معنا </a>
+            </div>
+            <div class="box">
+                <h3>معلومات التواصل</h3>
+                <a href="#" class="links"> <i class="fas fa-map-marker-alt"></i> الجبيل – المنطقة الشرقية – المملكة
+                    العربية السعودية </a>
+            </div>
+        </div>
+        <div class="credit">
+            <div class="credit-line">جميع الحقوق محفوظة &copy; 2026</div>
+            <div class="credit-line"><span>شركة أوتاد القوة للمقاولات العامة</span></div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button (Left Side) -->
+    <a href="https://wa.me/966550212900?text=السلام%20عليكم%20،%20أرغب%20في%20طلب%20استشارة" target="_blank"
+        class="floating-btn floating-btn-left whatsapp-btn">
+        <div class="floating-btn-rays"></div>
+        <div class="floating-btn-pulse"></div>
+        <i class="fab fa-whatsapp"></i>
+        <span class="floating-tooltip">تواصل عبر واتساب</span>
+    </a>
+
+    <!-- Call Floating Button (Right Side) -->
+    <a href="tel:+966550212900" class="floating-btn floating-btn-right call-btn">
+        <div class="floating-btn-rays"></div>
+        <div class="floating-btn-pulse"></div>
+        <i class="fas fa-phone"></i>
+        <span class="floating-tooltip">اتصل بنا الآن</span>
+    </a>
+    <!-- Article Reading Modal -->
+    <div class="article-modal" id="articleReaderModal">
+        <div class="article-modal-content">
+            <!-- Drag Handle Indicator for swipe-to-close -->
+            <div class="article-modal-drag-handle">
+                <div class="drag-handle-bar"></div>
+                <span class="drag-handle-hint">اسحب للأسفل للإغلاق</span>
+            </div>
+            <button class="article-modal-close" onclick="closeArticleModal()" title="إغلاق">&times;</button>
+            <div class="article-modal-body">
+                <div class="article-modal-image">
+                    <img id="modalArticleImage" src="" alt="Article Image">
+                </div>
+                <div class="article-modal-text">
+                    <h2 id="modalArticleTitle"></h2>
+                    <div class="article-date" id="modalArticleDate"></div>
+                    <div class="article-content" id="modalArticleContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ملف الجافاسكريبت -->
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

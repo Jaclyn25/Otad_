@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - مؤسسة اوتاد للمقاولات</title>
+    <link rel="icon" href="images/لوجو.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4a84b;
+            --primary-dark: #b8923f;
+            --dark: #1a1a2e;
+            --darker: #16162a;
+            --light: #eee;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        /* ========== Login Page ========== */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+        }
+
+        .login-box {
+            background: var(--dark);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-box h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .login-box p {
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        .login-box .form-group {
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .login-box label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #333;
+            border-radius: 8px;
+            background: var(--darker);
+            color: var(--light);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-box button:hover {
+            background: var(--primary-dark);
+        }
+
+        .login-box button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .login-error {
+            background: var(--danger);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* ========== Dashboard Layout ========== */
+        .dashboard {
+            display: none;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 260px;
+            height: 100vh;
+            background: var(--dark);
+            padding: 1.5rem;
+            border-left: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #333;
+            margin-bottom: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header h2 {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .sidebar-header small {
+            color: #888;
+        }
+
+        .nav-menu {
+            list-style: none;
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .nav-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .nav-menu::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .nav-menu::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        .nav-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            color: var(--light);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(212, 168, 75, 0.15);
+            color: var(--primary);
+        }
+
+        .nav-menu a i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-menu .badge {
+            margin-right: auto;
+            background: var(--danger);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 0.85rem;
+            background: transparent;
+            border: 2px solid var(--danger);
+            color: var(--danger);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .logout-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .main-content {
+            margin-right: 260px;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        /* ========== Stats Cards ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--dark);
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .stat-card .stat-info h3 {
+            font-size: 2rem;
+            color: var(--light);
+        }
+
+        .stat-card .stat-info p {
+            color: #888;
+        }
+
+        /* ========== Data Table ========== */
+        .data-table {
+            width: 100%;
+            background: var(--dark);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid #333;
+        }
+
+        .data-table th {
+            background: var(--darker);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: rgba(212, 168, 75, 0.05);
+        }
+
+        .data-table .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .status-active {
+            color: var(--success);
+        }
+
+        .status-inactive {
+            color: var(--danger);
+        }
+
+        /* ========== Modal ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--dark);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-body .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-body label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .modal-body input,
+        .modal-body textarea,
+        .modal-body select {
+            width: 100%;
+            padding: 0.85rem;
+            border: 2px solid #333;
+            border-radius: 8px;
+            background: var(--darker);
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .modal-body textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal-body input:focus,
+        .modal-body textarea:focus,
+        .modal-body select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-top: 1px solid #333;
+        }
+
+        /* ========== Section Containers ========== */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* ========== Messages Section ========== */
+        .message-card {
+            background: var(--dark);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-right: 4px solid var(--primary);
+        }
+
+        .message-card.unread {
+            border-right-color: var(--danger);
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .message-header h3 {
+            color: var(--light);
+        }
+
+        .message-header small {
+            color: #888;
+        }
+
+        .message-content {
+            color: #ccc;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        /* ========== Loading ========== */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #888;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #555;
+            border-radius: 26px;
+            transition: 0.3s;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            right: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked+.toggle-slider {
+            background-color: var(--success);
+        }
+
+        .toggle-switch input:checked+.toggle-slider:before {
+            transform: translateX(-24px);
+        }
+
+        /* ========== Image Gallery ========== */
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .image-card {
+            background: var(--dark);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .image-card .image-info {
+            padding: 0.75rem;
+        }
+
+        .image-card .image-info small {
+            color: #888;
+            font-size: 0.75rem;
+            display: block;
+            word-break: break-all;
+        }
+
+        .image-card .image-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            padding-top: 0;
+        }
+
+        .image-card .image-actions button {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed #444;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            background: var(--dark);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(212, 168, 75, 0.1);
+        }
+
+        .upload-zone i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .upload-zone p {
+            color: #888;
+            margin-bottom: 1rem;
+        }
+
+        .upload-zone input[type="file"] {
+            display: none;
+        }
+
+        /* Image Input Group */
+        .image-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .image-input-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .image-input-row input[type="text"] {
+            flex: 1;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--darker);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .image-preview.empty {
+            border: 2px dashed #333;
+        }
+
+        .image-preview.empty::after {
+            content: "لا توجد صورة";
+            color: #555;
+        }
+
+        /* Image Picker Modal */
+        .image-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .image-picker-item {
+            cursor: pointer;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .image-picker-item:hover {
+            border-color: var(--primary);
+        }
+
+        .image-picker-item.selected {
+            border-color: var(--success);
+        }
+
+        .image-picker-item img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <h1><i class="fas fa-shield-alt"></i></h1>
+            <h1>لوحة التحكم</h1>
+            <p>مؤسسة اوتاد للمقاولات العامة</p>
+
+            <div class="login-error" id="loginError"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-building"></i> اوتاد</h2>
+                <small>لوحة التحكم</small>
+                <a href="index.html" target="_blank" class="btn btn-sm btn-primary"
+                    style="margin-top: 1rem; width: 100%;">
+                    <i class="fas fa-external-link-alt"></i> عرض الموقع
+                </a>
+            </div>
+
+            <ul class="nav-menu">
+                <li>
+                    <a href="#" class="active" data-section="dashboard-home">
+                        <i class="fas fa-home"></i> الرئيسية
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="services">
+                        <i class="fas fa-cogs"></i> الخدمات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="steps">
+                        <i class="fas fa-list-ol"></i> خطوات العمل
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="projects">
+                        <i class="fas fa-project-diagram"></i> المشاريع
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="opinions">
+                        <i class="fas fa-comments"></i> آراء العملاء
+                    </a>
+                </li>
+                <li style="display: none !important;">
+                    <a href="#" data-section="partners">
+                        <i class="fas fa-handshake"></i> شركاء النجاح
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="articles">
+                        <i class="fas fa-newspaper"></i> المقالات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="messages">
+                        <i class="fas fa-envelope"></i> الرسائل
+                        <span class="badge" id="unreadBadge">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="images">
+                        <i class="fas fa-images"></i> معرض الصور
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="settings">
+                        <i class="fas fa-key"></i> تغيير كلمة المرور
+                    </a>
+                </li>
+            </ul>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Home -->
+            <section class="section active" id="dashboard-home">
+                <div class="page-header">
+                    <h1>مرحباً بك في لوحة التحكم</h1>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-cogs"></i>
+                        <div class="stat-info">
+                            <h3 id="servicesCount">0</h3>
+                            <p>الخدمات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-project-diagram"></i>
+                        <div class="stat-info">
+                            <h3 id="projectsCount">0</h3>
+                            <p>المشاريع</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-comments"></i>
+                        <div class="stat-info">
+                            <h3 id="opinionsCount">0</h3>
+                            <p>آراء العملاء</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="display: none !important;">
+                        <i class="fas fa-handshake"></i>
+                        <div class="stat-info">
+                            <h3 id="partnersCount">0</h3>
+                            <p>شركاء النجاح</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-newspaper"></i>
+                        <div class="stat-info">
+                            <h3 id="articlesCount">0</h3>
+                            <p>المقالات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-envelope"></i>
+                        <div class="stat-info">
+                            <h3 id="messagesCount">0</h3>
+                            <p>الرسائل</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-images"></i>
+                        <div class="stat-info">
+                            <h3 id="imagesCount">0</h3>
+                            <p>الصور</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="section" id="services">
+                <div class="page-header">
+                    <h1>إدارة الخدمات</h1>
+                    <button class="btn btn-primary" onclick="openModal('serviceModal')">
+                        <i class="fas fa-plus"></i> إضافة خدمة
+                    </button>
+                </div>
+                <table class="data-table" id="servicesTable">
+                    <thead>
+                        <tr>
+                            <th>الأيقونة</th>
+                            <th>العنوان</th>
+                            <th>الوصف</th>
+                            <th>الترتيب</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <!-- Steps Section -->
+            <section class="section" id="steps">
+                <div class="page-header">
+                    <h1>خطوات تنفيذ العمل</h1>
+                    <button class="btn btn-primary" onclick="openModal('stepModal')">
+                        <i class="fas fa-plus"></i> إضافة خطوة
+                    </button>
+                </div>
+                <table class="data-table" id="stepsTable">
+                    <thead>
+                        <tr>
+                            <th>الترتيب</th>
+                            <th>العنوان</th>
+                            <th>الوصف</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="section" id="projects">
+                <div class="page-header">
+                    <h1>إدارة المشاريع</h1>
+                    <button class="btn btn-primary" onclick="openModal('projectModal')">
+                        <i class="fas fa-plus"></i> إضافة مشروع
+                    </button>
+                </div>
+                <table class="data-table" id="projectsTable">
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>العنوان</th>
+                            <th>الوصف</th>
+                            <th>الترتيب</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <!-- Opinions Section -->
+            <section class="section" id="opinions">
+                <div class="page-header">
+                    <h1>آراء العملاء</h1>
+                    <button class="btn btn-primary" onclick="openModal('opinionModal')">
+                        <i class="fas fa-plus"></i> إضافة رأي
+                    </button>
+                </div>
+                <table class="data-table" id="opinionsTable">
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>اسم العميل</th>
+                            <th>المنصب</th>
+                            <th>المراجعة</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <!-- Partners Section -->
+            <section class="section" id="partners" style="display: none !important;">
+                <div class="page-header">
+                    <h1>شركاء النجاح</h1>
+                    <button class="btn btn-primary" onclick="openModal('partnerModal')">
+                        <i class="fas fa-plus"></i> إضافة شريك
+                    </button>
+                </div>
+                <table class="data-table" id="partnersTable">
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>الاسم</th>
+                            <th>الترتيب</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <!-- Articles Section -->
+            <section class="section" id="articles">
+                <div class="page-header">
+                    <h1>المقالات</h1>
+                    <button class="btn btn-primary" onclick="openModal('articleModal')">
+                        <i class="fas fa-plus"></i> إضافة مقال
+                    </button>
+                </div>
+                <table class="data-table" id="articlesTable">
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>العنوان</th>
+                            <th>الوصف</th>
+                            <th>مميز</th>
+                            <th>الترتيب</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <!-- Messages Section -->
+            <section class="section" id="messages">
+                <div class="page-header">
+                    <h1>الرسائل الواردة</h1>
+                </div>
+                <div id="messagesList"></div>
+            </section>
+
+            <!-- Images Gallery Section -->
+            <section class="section" id="images">
+                <div class="page-header">
+                    <h1>معرض الصور</h1>
+                </div>
+
+                <div class="upload-zone" id="uploadZone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>اسحب الصور هنا أو انقر للرفع</p>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> اختيار صورة
+                    </button>
+                    <input type="file" id="imageUploadInput" accept="image/jpeg,image/png,image/gif,image/webp"
+                        multiple>
+                </div>
+
+                <div class="images-grid" id="imagesGrid"></div>
+            </section>
+
+            <!-- Settings Section - Change Password -->
+            <section class="section" id="settings">
+                <div class="page-header">
+                    <h1>تغيير كلمة المرور</h1>
+                </div>
+                <div style="max-width: 500px; background: var(--dark); padding: 2rem; border-radius: 12px;">
+                    <form id="changePasswordForm">
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--light);">كلمة المرور
+                                الحالية</label>
+                            <input type="password" id="currentPassword" required
+                                style="width: 100%; padding: 0.85rem; border: 2px solid #333; border-radius: 8px; background: var(--darker); color: var(--light); font-size: 1rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--light);">كلمة المرور
+                                الجديدة</label>
+                            <input type="password" id="newPassword" required
+                                style="width: 100%; padding: 0.85rem; border: 2px solid #333; border-radius: 8px; background: var(--darker); color: var(--light); font-size: 1rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--light);">تأكيد كلمة المرور
+                                الجديدة</label>
+                            <input type="password" id="confirmPassword" required
+                                style="width: 100%; padding: 0.85rem; border: 2px solid #333; border-radius: 8px; background: var(--darker); color: var(--light); font-size: 1rem;">
+                        </div>
+                        <div id="passwordError" style="color: var(--danger); margin-bottom: 1rem; display: none;"></div>
+                        <div id="passwordSuccess" style="color: var(--success); margin-bottom: 1rem; display: none;">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-save"></i> حفظ كلمة المرور الجديدة
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Service Modal -->
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="serviceModalTitle">إضافة خدمة</h2>
+                <button class="modal-close" onclick="closeModal('serviceModal')">&times;</button>
+            </div>
+            <form id="serviceForm">
+                <div class="modal-body">
+                    <input type="hidden" id="serviceId">
+                    <div class="form-group">
+                        <label>الأيقونة (Font Awesome class)</label>
+                        <input type="text" id="serviceIcon" placeholder="fas fa-hard-hat" required>
+                    </div>
+                    <div class="form-group">
+                        <label>العنوان</label>
+                        <input type="text" id="serviceTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="serviceDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>الترتيب</label>
+                        <input type="number" id="serviceOrder" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>نشط</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="serviceActive" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeModal('serviceModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Step Modal -->
+    <div class="modal-overlay" id="stepModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="stepModalTitle">إضافة خطوة</h2>
+                <button class="modal-close" onclick="closeModal('stepModal')">&times;</button>
+            </div>
+            <form id="stepForm">
+                <div class="modal-body">
+                    <input type="hidden" id="stepId">
+                    <div class="form-group">
+                        <label>رقم الخطوة</label>
+                        <input type="number" id="stepOrder" value="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>العنوان</label>
+                        <input type="text" id="stepTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="stepDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>نشط</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="stepActive" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeModal('stepModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="projectModalTitle">إضافة مشروع</h2>
+                <button class="modal-close" onclick="closeModal('projectModal')">&times;</button>
+            </div>
+            <form id="projectForm">
+                <div class="modal-body">
+                    <input type="hidden" id="projectId">
+                    <div class="form-group">
+                        <label>الصورة الأولى</label>
+                        <div class="image-input-group">
+                            <div class="image-preview" id="projectImagePreview"></div>
+                            <div class="image-input-row">
+                                <input type="text" id="projectImage" placeholder="images/project1.jpg" required
+                                    readonly>
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    onclick="openImageUploader('projectImage')">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm" onclick="openImagePicker('projectImage')">
+                                    <i class="fas fa-images"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>الصورة الثانية (اختياري)</label>
+                        <div class="image-input-group">
+                            <div class="image-preview" id="projectImage2Preview"></div>
+                            <div class="image-input-row">
+                                <input type="text" id="projectImage2" placeholder="images/project1-2.jpg" readonly>
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    onclick="openImageUploader('projectImage2')">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm" onclick="openImagePicker('projectImage2')">
+                                    <i class="fas fa-images"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>العنوان</label>
+                        <input type="text" id="projectTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <input type="text" id="projectSubtitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الترتيب</label>
+                        <input type="number" id="projectOrder" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>نشط</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="projectActive" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeModal('projectModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Opinion Modal -->
+    <div class="modal-overlay" id="opinionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="opinionModalTitle">إضافة رأي عميل</h2>
+                <button class="modal-close" onclick="closeModal('opinionModal')">&times;</button>
+            </div>
+            <form id="opinionForm">
+                <div class="modal-body">
+                    <input type="hidden" id="opinionId">
+                    <div class="form-group">
+                        <label>اسم العميل</label>
+                        <input type="text" id="opinionClientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>المنصب / الوظيفة</label>
+                        <input type="text" id="opinionClientRole" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نص المراجعة</label>
+                        <textarea id="opinionReview" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>صورة العميل (اختياري)</label>
+                        <div class="image-input-group">
+                            <div class="image-preview" id="opinionImagePreview"></div>
+                            <div class="image-input-row">
+                                <input type="text" id="opinionImage" placeholder="images/client.jpg" readonly>
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    onclick="openImageUploader('opinionImage')">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm" onclick="openImagePicker('opinionImage')">
+                                    <i class="fas fa-images"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>الترتيب</label>
+                        <input type="number" id="opinionOrder" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>نشط</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="opinionActive" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeModal('opinionModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Partner Modal -->
+    <div class="modal-overlay" id="partnerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="partnerModalTitle">إضافة شريك</h2>
+                <button class="modal-close" onclick="closeModal('partnerModal')">&times;</button>
+            </div>
+            <form id="partnerForm">
+                <div class="modal-body">
+                    <input type="hidden" id="partnerId">
+                    <div class="form-group">
+                        <label>شعار الشريك</label>
+                        <div class="image-input-group">
+                            <div class="image-preview" id="partnerImagePreview"></div>
+                            <div class="image-input-row">
+                                <input type="text" id="partnerImage" placeholder="images/partner.png" required readonly>
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    onclick="openImageUploader('partnerImage')">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm" onclick="openImagePicker('partnerImage')">
+                                    <i class="fas fa-images"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم الشريك</label>
+                        <input type="text" id="partnerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الترتيب</label>
+                        <input type="number" id="partnerOrder" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>نشط</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="partnerActive" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeModal('partnerModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Article Modal -->
+    <div class="modal-overlay" id="articleModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="articleModalTitle">إضافة مقال</h2>
+                <button class="modal-close" onclick="closeModal('articleModal')">&times;</button>
+            </div>
+            <form id="articleForm">
+                <div class="modal-body">
+                    <input type="hidden" id="articleId">
+                    <div class="form-group">
+                        <label>صورة المقال</label>
+                        <div class="image-input-group">
+                            <div class="image-preview" id="articleImagePreview"></div>
+                            <div class="image-input-row">
+                                <input type="text" id="articleImage" placeholder="images/article.jpg" required readonly>
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    onclick="openImageUploader('articleImage')">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm" onclick="openImagePicker('articleImage')">
+                                    <i class="fas fa-images"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>عنوان المقال</label>
+                        <input type="text" id="articleTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف المقال (مختصر)</label>
+                        <textarea id="articleDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>محتوى المقال (كامل)</label>
+                        <textarea id="articleContent" rows="10" placeholder="اكتب نص المقال هنا..."></textarea>
+                    </div>
+                    <div class="form-group">
+
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="articleFeatured">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>الترتيب</label>
+                        <input type="number" id="articleOrder" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>نشط</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="articleActive" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeModal('articleModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Picker Modal -->
+    <div class="modal-overlay" id="imagePickerModal">
+        <div class="modal" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>اختيار صورة من المعرض</h2>
+                <button class="modal-close" onclick="closeModal('imagePickerModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="image-picker-grid" id="imagePickerGrid"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeModal('imagePickerModal')">إلغاء</button>
+                <button type="button" class="btn btn-primary" id="confirmImagePickBtn"
+                    onclick="confirmImagePick()">اختيار</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for modal uploads -->
+    <input type="file" id="modalImageUpload" accept="image/jpeg,image/png,image/gif,image/webp" style="display: none;">
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
